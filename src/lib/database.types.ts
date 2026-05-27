@@ -70,6 +70,32 @@ export interface Database {
           created_at?: string
         }
       }
+      user_profiles: {
+        Row: {
+          id: string
+          email: string
+          full_name: string
+          role: string
+          organization_id: string | null
+          created_at: string
+        }
+        Insert: {
+          id: string
+          email: string
+          full_name: string
+          role: string
+          organization_id?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          full_name?: string
+          role?: string
+          organization_id?: string | null
+          created_at?: string
+        }
+      }
     }
     Views: {
       [_ in never]: never

@@ -26,9 +26,9 @@ create table public.business_units (
   created_at timestamp with time zone default now()
 );
 
--- In a real Supabase configuration, ID would reference `auth.users(id)`
+-- Links to Supabase Auth
 create table public.user_profiles (
-  id uuid primary key default uuid_generate_v4(), 
+  id uuid primary key references auth.users(id) on delete cascade, 
   email text not null,
   full_name text not null,
   role text not null check (role in ('Super Admin', 'Finance Manager', 'Accountant', 'Department Head')),
@@ -211,3 +211,29 @@ create table public.projects (
 );
 
 -- Future implementations can add RLS triggers spanning this baseline structure.
+
+-- Enable Row Level Security (RLS) on user_profiles
+alter table public.user_profiles enable row level security;
+
+-- Create policy for users to see their own profile
+create policy "Users can view their own profile"
+  on public.user_profiles for select
+  using ( auth.uid() = id );
+
+create policy "Users can update their own profile"
+  on public.user_profiles for update
+  using ( auth.uid() = id );
+
+-- Create trigger to automatically create a profile for new users
+create or replace function public.handle_new_user()
+returns trigger as $$
+begin
+  insert into public.user_profiles (id, email, full_name, role)
+  values (new.id, new.email, coalesce(new.raw_user_meta_data->>'full_name', 'New User'), 'Department Head');
+  return new;
+end;
+$$ language plpgsql security definer;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();

@@ -1,0 +1,35 @@
+
+> maarifasasa-financeos@0.0.0 build
+> tsc -b && vite build
+
+src/context/auth-context.tsx(73,22): error TS2339: Property 'full_name' does not exist on type 'never'.
+src/context/auth-context.tsx(74,23): error TS2339: Property 'email' does not exist on type 'never'.
+src/context/auth-context.tsx(75,22): error TS2339: Property 'role' does not exist on type 'never'.
+src/context/auth-context.tsx(127,17): error TS2345: Argument of type '{ full_name: string; }' is not assignable to parameter of type 'never'.
+src/pages/learners/LearnerBilling.tsx(40,44): error TS6133: 'initialCohorts' is declared but its value is never read.
+src/pages/learners/LearnerBilling.tsx(41,31): error TS6196: 'Learner' is declared but never used.
+src/pages/learners/LearnerBilling.tsx(165,28): error TS2322: Type '{ children: Element; asChild: true; }' is not assignable to type 'IntrinsicAttributes & Props<unknown>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & Props<unknown>'.
+src/pages/learners/LearnerBilling.tsx(178,110): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/pages/learners/LearnerBilling.tsx(229,28): error TS2322: Type '{ children: Element; asChild: true; }' is not assignable to type 'IntrinsicAttributes & Props<unknown>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & Props<unknown>'.
+src/pages/learners/LearnerBilling.tsx(242,110): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/pages/payables/Bills.tsx(38,32): error TS6133: 'Receipt' is declared but its value is never read.
+src/pages/payables/Bills.tsx(40,21): error TS6196: 'Vendor' is declared but never used.
+src/pages/payables/Bills.tsx(160,28): error TS2322: Type '{ children: Element; asChild: true; }' is not assignable to type 'IntrinsicAttributes & Props<unknown>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & Props<unknown>'.
+src/pages/payables/Bills.tsx(173,107): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/pages/payables/Bills.tsx(223,28): error TS2322: Type '{ children: Element; asChild: true; }' is not assignable to type 'IntrinsicAttributes & Props<unknown>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & Props<unknown>'.
+src/pages/payables/Bills.tsx(236,100): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/pages/payables/Vendors.tsx(31,32): error TS6133: 'Store' is declared but its value is never read.
+src/pages/payables/Vendors.tsx(31,39): error TS6133: 'Phone' is declared but its value is never read.
+src/pages/payables/Vendors.tsx(31,68): error TS6133: 'MapPin' is declared but its value is never read.
+src/pages/payables/Vendors.tsx(31,76): error TS6133: 'ExternalLink' is declared but its value is never read.
+src/pages/payables/Vendors.tsx(33,23): error TS6196: 'VendorStatus' is declared but never used.
+src/pages/payables/Vendors.tsx(86,26): error TS2322: Type '{ children: Element; asChild: true; }' is not assignable to type 'IntrinsicAttributes & Props<unknown>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & Props<unknown>'.

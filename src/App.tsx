@@ -1,5 +1,10 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider, useAuth } from './context/auth-context'
 import { AppShell } from './components/layout/AppShell'
+import { Login } from './pages/Login'
+import { ForgotPassword } from './pages/ForgotPassword'
+import { UpdatePassword } from './pages/UpdatePassword'
+import { Profile } from './pages/Profile'
 import { Dashboard } from './pages/Dashboard'
 import { Organization } from './pages/Organization'
 import { UserManagement } from './pages/UserManagement'
@@ -21,11 +26,25 @@ import { Projects } from './pages/projects/Projects'
 import { PurchaseOrders } from './pages/procurement/PurchaseOrders'
 import { Budgets } from './pages/planning/Budgets'
 
-function App() {
+function AppContent() {
+  const { isAuthenticated } = useAuth()
+
+  if (!isAuthenticated) {
+    return (
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    )
+  }
+
   return (
     <Routes>
+      <Route path="/update-password" element={<UpdatePassword />} />
       <Route path="/" element={<AppShell />}>
         <Route index element={<Dashboard />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="organization" element={<Organization />} />
         <Route path="users" element={<UserManagement />} />
         <Route path="accounting/chart-of-accounts" element={<ChartOfAccounts />} />
@@ -48,6 +67,14 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+  )
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   )
 }
 
